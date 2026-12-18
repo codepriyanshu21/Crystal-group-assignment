@@ -1,5 +1,6 @@
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
+import { Link } from 'react-router-dom'
 import { isSupabaseConfigured } from '../services/reviews.js'
 
 export default function WorkspaceLayout({ user, onLogout, children }) {
@@ -8,15 +9,15 @@ export default function WorkspaceLayout({ user, onLogout, children }) {
   return (
     <div className="min-h-screen bg-[#f7f7fa] font-sans text-[#24233a]">
       <aside className="fixed inset-y-0 left-0 z-40 flex w-[252px] flex-col border-r border-[#efeff4] bg-white px-[19px] pt-[27px] pb-4 max-[1120px]:w-[220px] max-[1120px]:px-[14px] max-[680px]:sticky max-[680px]:top-0 max-[680px]:bottom-auto max-[680px]:h-14 max-[680px]:w-full max-[680px]:flex-row max-[680px]:items-center max-[680px]:justify-between max-[680px]:border-r-0 max-[680px]:border-b max-[680px]:px-4 max-[680px]:py-0">
-        <a className="mb-[43px] inline-flex min-w-max items-center gap-[11px] px-1.5 pt-0.5 max-[680px]:m-0 max-[680px]:p-0" href="#" aria-label="Northstar home">
+        <Link className="mb-[43px] inline-flex min-w-max items-center gap-[11px] px-1.5 pt-0.5 max-[680px]:m-0 max-[680px]:p-0" to={isManager ? '/manager' : '/team'} aria-label="Crystal Group home">
           <span className="grid size-[39px] shrink-0 place-items-center rounded-[13px] bg-gradient-to-br from-[#8272e4] to-[#5c4bc0] text-white shadow-[0_5px_12px_#7664d22b] max-[680px]:size-8 max-[680px]:rounded-[10px]">
             <Icon name="sparkles" size={20} />
           </span>
           <span className="grid gap-0.5">
-            <strong className="font-display text-[19px] leading-none font-extrabold tracking-[-.8px] max-[680px]:text-base">northstar</strong>
+            <strong className="font-display text-[19px] leading-none font-extrabold tracking-[-.8px] max-[680px]:text-base">Crystal Group</strong>
             <small className="text-[10px] font-bold tracking-[.8px] text-[#a3a1b4] max-[680px]:hidden">PEOPLE & PERFORMANCE</small>
           </span>
-        </a>
+        </Link>
 
         <div className="mb-3 px-[9px] text-[11px] font-bold tracking-[.8px] text-[#a1a0b2] max-[680px]:hidden">WORKSPACE</div>
         <nav className="grid gap-[5px] max-[680px]:hidden" aria-label="Workspace navigation">
@@ -62,7 +63,7 @@ export default function WorkspaceLayout({ user, onLogout, children }) {
             <span className="hidden size-8 place-items-center rounded-[10px] bg-gradient-to-br from-[#8272e4] to-[#5c4bc0] text-white max-[680px]:grid">
               <Icon name="sparkles" size={18} />
             </span>
-            <strong className="hidden font-display text-base font-extrabold tracking-[-.8px] max-[680px]:inline">northstar</strong>
+            <strong className="hidden font-display text-base font-extrabold tracking-[-.8px] max-[680px]:inline">Crystal Group</strong>
           </div>
           <div className="flex items-center gap-2.5 text-[13px] text-[#a09faf] max-[680px]:text-xs">
             <span>Workspace</span>

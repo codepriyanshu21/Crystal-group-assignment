@@ -1,12 +1,27 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import EmployeeDashboard from './components/EmployeeDashboard.jsx'
 import LoginPage from './components/LoginPage.jsx'
 import ManagerDashboard from './components/ManagerDashboard.jsx'
 import WorkspaceLayout from './components/WorkspaceLayout.jsx'
+import { EMPLOYEES, MANAGER_ACCOUNT } from './data/team.js'
 import { listReviews, saveReview } from './services/reviews.js'
 
+const sessionStorageKey = 'northstar-demo-session-v1'
+
+function getSavedUser() {
+  const savedUserId = localStorage.getItem(sessionStorageKey)
+  if (!savedUserId) return null
+  if (savedUserId === MANAGER_ACCOUNT.id) return MANAGER_ACCOUNT
+
+  const employee = EMPLOYEES.find((member) => member.id === savedUserId)
+  return employee ? { ...employee, role: 'employee' } : null
+}
+
 export default function App() {
-  const [user, setUser] = useState(null)
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [user, setUser] = useState(getSavedUser)
   const [reviews, setReviews] = useState([])
   const [loading, setLoading] = useState(false)
   const [loadError, setLoadError] = useState('')
@@ -50,13 +65,42 @@ export default function App() {
     return savedReview
   }, [])
 
+  const handleLogin = (nextUser) => {
+    localStorage.setItem(sessionStorageKey, nextUser.id)
+    setUser(nextUser)
+    navigate(nextUser.role === 'manager' ? '/manager' : '/team', { replace: true })
+  }
+
   const handleLogout = () => {
+    localStorage.removeItem(sessionStorageKey)
     setUser(null)
     setReviews([])
     setLoadError('')
+    navigate('/', { replace: true })
   }
 
-  if (!user) return <LoginPage onLogin={setUser} />
+  const validPaths = ['/', '/manager', '/team']
+  const userPath = user?.role === 'manager' ? '/manager' : '/team'
+
+  if (!validPaths.includes(location.pathname)) {
+    return <Navigate replace to="/" />
+  }
+
+  if (user && location.pathname !== userPath) {
+    return <Navigate replace to={userPath} />
+  }
+
+  if (!user) {
+    const role = location.pathname === '/team' ? 'employee' : 'manager'
+
+    return (
+      <LoginPage
+        initialRole={role}
+        onLogin={handleLogin}
+        onRoleChange={(nextRole) => navigate(nextRole === 'manager' ? '/manager' : '/team')}
+      />
+    )
+  }
 
   return (
     <WorkspaceLayout user={user} onLogout={handleLogout}>

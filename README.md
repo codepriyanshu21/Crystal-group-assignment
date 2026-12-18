@@ -1,4 +1,4 @@
-# Northstar check-ins
+# Crystal Group check-ins
 
 A responsive monthly performance check-in prototype for a 20-person team. It includes a hardcoded manager/employee demo login, a manager review dashboard, an employee feedback timeline, Supabase persistence, and optional Gemini team insights. The UI is styled with Tailwind CSS 4 utilities.
 
@@ -13,10 +13,18 @@ Without environment variables, the app uses seeded demo reviews stored in browse
 
 ### Demo accounts
 
-- Manager: `manager@northstar.team` / `northstar2026`
+- Manager: `manager@crystalgroup.team` / `crystal2026`
 - Any team member: choose a profile / `welcome2026`
 
-The login is intentionally hardcoded for prototyping and is not authentication.
+The login is intentionally hardcoded for prototyping and is not authentication. The selected demo account is saved in browser local storage so a refresh keeps the current role; logging out clears it.
+
+### Role routes
+
+- `/manager` — manager login and dashboard
+- `/team` — team member login and personal check-in timeline
+- `/` — login screen with both role options
+
+Vercel rewrites these paths to the single-page app entry point so direct links and refreshes work.
 
 ## Supabase setup
 

@@ -35,7 +35,7 @@ const departments = ['Product', 'Engineering', 'Customer', 'Marketing', 'Operati
 export const EMPLOYEES = employeeNames.map((name, index) => ({
   id: `employee-${String(index + 1).padStart(2, '0')}`,
   name,
-  email: `employee${String(index + 1).padStart(2, '0')}@northstar.team`,
+  email: `employee${String(index + 1).padStart(2, '0')}@crystalgroup.team`,
   password: 'welcome2026',
   title: roles[index % roles.length],
   department: departments[index % departments.length],
@@ -44,8 +44,8 @@ export const EMPLOYEES = employeeNames.map((name, index) => ({
 export const MANAGER_ACCOUNT = {
   id: 'manager-01',
   name: 'Jordan Lee',
-  email: 'manager@northstar.team',
-  password: 'northstar2026',
+  email: 'manager@crystalgroup.team',
+  password: 'crystal2026',
   title: 'People manager',
   role: 'manager',
 }

@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { EMPLOYEES, MANAGER_ACCOUNT } from '../data/team.js'
 import Avatar from './Avatar.jsx'
 import Icon from './Icon.jsx'
 
-export default function LoginPage({ onLogin }) {
-  const [role, setRole] = useState('manager')
+export default function LoginPage({ initialRole, onLogin, onRoleChange }) {
+  const role = initialRole
   const [employeeId, setEmployeeId] = useState(EMPLOYEES[0].id)
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -32,23 +33,23 @@ export default function LoginPage({ onLogin }) {
   }
 
   function changeRole(nextRole) {
-    setRole(nextRole)
     setPassword('')
     setError('')
+    onRoleChange(nextRole)
   }
 
   return (
     <main className="flex min-h-screen flex-col bg-[radial-gradient(ellipse_at_18%_82%,#eeebff_0,transparent_34%),radial-gradient(ellipse_at_76%_18%,#f5f0ff_0,transparent_34%),#fafafd] px-[clamp(22px,6vw,82px)] pt-[26px] pb-[18px] font-sans text-[#24233a] max-[680px]:px-[18px] max-[680px]:pt-[18px] max-[680px]:pb-[14px]">
       <div className="flex items-center justify-between">
-        <a className="inline-flex min-w-max items-center gap-[11px]" href="#" aria-label="Northstar home">
+        <Link className="inline-flex min-w-max items-center gap-[11px]" to="/" aria-label="Crystal Group home">
           <span className="grid size-[41px] shrink-0 place-items-center rounded-[13px] bg-gradient-to-br from-[#8272e4] to-[#5c4bc0] text-white shadow-[0_5px_12px_#7664d22b] max-[680px]:size-[35px]">
             <Icon name="sparkles" size={20} />
           </span>
           <span className="grid gap-0.5">
-            <strong className="font-display text-[19px] leading-none font-extrabold tracking-[-.8px] max-[680px]:text-[17px]">northstar</strong>
+            <strong className="font-display text-[19px] leading-none font-extrabold tracking-[-.8px] max-[680px]:text-[17px]">Crystal Group</strong>
             <small className="text-[10px] font-bold tracking-[.8px] text-[#a3a1b4]">PEOPLE & PERFORMANCE</small>
           </span>
-        </a>
+        </Link>
         <span className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[.8px] text-[#9a99aa] max-[680px]:text-[9px] max-[390px]:text-[0px]">
           <span className="size-[7px] rounded-full bg-[#66bd93] max-[390px]:size-2" />
           DEMO TEAM WORKSPACE
@@ -178,7 +179,7 @@ export default function LoginPage({ onLogin }) {
           <div className="mt-[15px] flex items-center gap-[7px] rounded-lg bg-[#f8f6ff] px-[11px] py-2.5 text-[11px] text-[#89869f]">
             <Icon name="sparkles" size={15} />
             <span>
-              Demo password: <strong>{role === 'manager' ? 'northstar2026' : 'welcome2026'}</strong>
+              Demo password: <strong>{role === 'manager' ? MANAGER_ACCOUNT.password : employee.password}</strong>
             </span>
           </div>
           <div className="mt-3.5 border-t border-[#f0eff4] pt-[13px] text-center text-[11px] text-[#a4a3b2]">
@@ -189,7 +190,7 @@ export default function LoginPage({ onLogin }) {
 
       <div className="flex items-center justify-between text-[11px] text-[#a09faf] max-[680px]:text-[10px]">
         <span>Thoughtful check-ins, made simple.</span>
-        <span>© 2026 Northstar People</span>
+        <span>© 2026 Crystal Group</span>
       </div>
     </main>
   )
